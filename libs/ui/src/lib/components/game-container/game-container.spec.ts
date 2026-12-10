@@ -3,7 +3,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { Subject } from 'rxjs';
 import { vi } from 'vitest';
 
@@ -35,7 +34,6 @@ describe('GameContainer', () => {
     await TestBed.configureTestingModule({
       imports: [MatDialogModule, MatProgressBarModule, MatMenuModule, GameContainer, TextZoom],
       providers: [
-        provideAnimations(),
         DecimalPipe,
         SceneManagerService,
         ObjectManagerService,
