@@ -59,6 +59,7 @@
     },
     "serve": {
       "executor": "@angular/build:dev-server",
+      "continuous": true,
       "options": {
         "host": "0.0.0.0"
       },
