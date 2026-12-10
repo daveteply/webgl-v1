@@ -14,6 +14,7 @@
     "update-emoji": "node tools/emoji/update-emoji-data.mjs",
     "prepare": "test -d .git && husky || true",
     "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "graph": "nx graph"
   },
   "private": true,
