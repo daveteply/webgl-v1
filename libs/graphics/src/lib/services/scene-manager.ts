@@ -9,6 +9,8 @@ import { ShareManagerService } from './share-manager';
 
 import { mainTweenGroup } from './tween-group';
 
+export type WebGLStatus = 'uninitialized' | 'ready' | 'unavailable' | 'error';
+
 @Injectable({
   providedIn: 'root',
 })
@@ -28,6 +30,11 @@ export class SceneManagerService implements OnDestroy {
   private _pointLight!: PointLight;
 
   private _animateRequestId!: number;
+  private _webglStatus: WebGLStatus = 'uninitialized';
+
+  get WebGLStatus(): WebGLStatus {
+    return this._webglStatus;
+  }
 
   constructor() {
     this._scene = new Scene();
@@ -37,6 +44,7 @@ export class SceneManagerService implements OnDestroy {
   ngOnDestroy(): void {
     if (this._animateRequestId) {
       cancelAnimationFrame(this._animateRequestId);
+      this._animateRequestId = 0;
     }
     this.interactionManager.Dispose();
     this.objectManager.Dispose();
@@ -65,8 +73,24 @@ export class SceneManagerService implements OnDestroy {
     this.interactionManager.InitInteractions(canvas);
 
     // renderer
+    if (typeof WebGL2RenderingContext === 'undefined') {
+      this.setWebGLStatus(canvas, 'unavailable');
+      return;
+    }
+
     try {
       this._renderer = new WebGLRenderer({ canvas, stencil: false, depth: false });
+    } catch (error) {
+      this.setWebGLStatus(canvas, 'error');
+      console.error('Failed to initialize WebGLRenderer:', error);
+      return;
+    }
+
+    this.startRenderPipeline(canvas, width, height);
+  }
+
+  private startRenderPipeline(canvas: HTMLCanvasElement, width: number, height: number): void {
+    try {
       this._renderer.autoClear = false;
       this._renderer.setSize(width, height, false);
       this._renderer.toneMappingExposure = 1.0;
@@ -78,9 +102,17 @@ export class SceneManagerService implements OnDestroy {
       const initialNow = performance.now();
       this._previousFrameRenderTime = initialNow * 0.001;
       this.animate(initialNow);
-    } catch {
-      // Handle WebGL unavailable in headless environments gracefully
+
+      this.setWebGLStatus(canvas, 'ready');
+    } catch (error) {
+      this.setWebGLStatus(canvas, 'error');
+      throw error;
     }
+  }
+
+  private setWebGLStatus(canvas: HTMLCanvasElement, status: WebGLStatus): void {
+    this._webglStatus = status;
+    canvas.dataset['webglStatus'] = status;
   }
 
   public UpdateSize(pixelRatio: number): void {
