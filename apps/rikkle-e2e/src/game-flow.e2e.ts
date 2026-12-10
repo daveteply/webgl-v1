@@ -107,6 +107,77 @@ test.describe('WebGL-V1 Game Flow & Canvas Interactions', () => {
     }
   });
 
+  test('should initialize WebGL renderer and render non-blank 3D frames', async ({ page }) => {
+    const canvas = page.locator('.game-canvas');
+    await expect(canvas).toBeAttached({ timeout: 15000 });
+    await expect(canvas).toHaveAttribute('data-webgl-status', 'ready', { timeout: 15000 });
+
+    // Dismiss intro dialog so the 3D game board is rendered clearly
+    const startBtn = page.locator('button', { hasText: /play|start|continue|new game/i }).first();
+    await expect(startBtn).toBeVisible({ timeout: 15000 });
+    await expect(startBtn).toBeEnabled({ timeout: 15000 });
+    await startBtn.click();
+    await expect(startBtn).not.toBeVisible({ timeout: 10000 });
+
+    // Confirm the WebGL canvas has a non-zero drawing buffer
+    const dimensions = await canvas.evaluate((el) => {
+      const c = el as HTMLCanvasElement;
+      return { width: c.width, height: c.height };
+    });
+    expect(dimensions.width).toBeGreaterThan(0);
+    expect(dimensions.height).toBeGreaterThan(0);
+
+    // Wait a few animation frames so the level transition and 3D meshes render
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolve) => {
+          requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+        }),
+    );
+
+    // Capture the composited WebGL canvas and verify rendered pixels are non-uniform (not blank/black)
+    const pngBase64 = (await canvas.screenshot({ type: 'png' })).toString('base64');
+    const colorStats = await page.evaluate(async (base64) => {
+      const res = await fetch(`data:image/png;base64,${base64}`);
+      const blob = await res.blob();
+      const bitmap = await createImageBitmap(blob);
+
+      const sampleWidth = 160;
+      const sampleHeight = 90;
+      const offscreen = document.createElement('canvas');
+      offscreen.width = sampleWidth;
+      offscreen.height = sampleHeight;
+      const ctx = offscreen.getContext('2d');
+      if (!ctx) {
+        return { distinctColors: 0, nonDarkPixels: 0 };
+      }
+
+      ctx.drawImage(bitmap, 0, 0, sampleWidth, sampleHeight);
+      const { data } = ctx.getImageData(0, 0, sampleWidth, sampleHeight);
+      const uniqueColors = new Set<number>();
+      let nonDarkPixels = 0;
+
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+        // Quantize slightly to count meaningful color diversity
+        const quantized = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4);
+        uniqueColors.add(quantized);
+        // Scene background is #0f0f0f (rgb 15,15,15); count visibly lit pixels above background
+        if (r > 30 || g > 30 || b > 30) {
+          nonDarkPixels++;
+        }
+      }
+
+      bitmap.close();
+      return { distinctColors: uniqueColors.size, nonDarkPixels };
+    }, pngBase64);
+
+    expect(colorStats.distinctColors).toBeGreaterThan(5);
+    expect(colorStats.nonDarkPixels).toBeGreaterThan(100);
+  });
+
   test('should persist game save state in localStorage', async ({ page }) => {
     // Evaluate localStorage state
     const saveState = await page.evaluate(() => localStorage.getItem('webgl_game_state'));
