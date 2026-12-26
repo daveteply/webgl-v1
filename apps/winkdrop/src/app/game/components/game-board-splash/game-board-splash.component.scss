@@ -1,13 +1,10 @@
-$primary-color: #3f51b5;
-$accent-color: #ff4081;
-
 .splash-content {
-  overflow: hidden;
+  overflow: clip;
   position: relative;
-  height: 100%;
+  block-size: 100%;
 
   .splash-items {
-    height: 100%;
+    block-size: 100%;
 
     display: flex;
     flex-direction: column;
@@ -16,52 +13,55 @@ $accent-color: #ff4081;
 
     .splash-item {
       opacity: 0;
-      padding: 1em;
-      font-weight: bold;
-      background-color: $primary-color;
-      box-shadow: 0 0 0.5em 1em $accent-color;
+      padding: 0.75em 1.1em;
+      font-weight: 700;
+      background-color: var(--wd-primary, #4f46e5);
+      box-shadow: 0 0 0.5em 0.6em rgba(244, 63, 94, 0.35);
       color: #ffffff;
-      border-radius: 0.5em;
+      border-radius: 0.75em;
       text-align: center;
       margin: 0;
-      line-height: 1em;
+      line-height: 1.2;
       overflow-wrap: break-word;
+
       &__time-bonus {
         animation: base-effect 4s;
       }
+
       &__super-time-bonus {
         animation:
           base-effect 4s,
           wobble 1s alternate;
       }
+
       &__match-length-bonus {
         animation: base-effect 4s;
       }
+
       &__no-more-matches {
         animation: base-effect 4s;
       }
+
       &__hint {
-        background-color: #673ab7;
-        box-shadow: 0 0 0.5em 1em #82b1ff;
+        background-color: var(--wd-amber, #f59e0b);
+        box-shadow: 0 0 0.5em 0.6em rgba(245, 158, 11, 0.35);
         animation: base-effect 4s;
       }
+
       &__cascade {
-        background-image: radial-gradient($accent-color, $primary-color);
-        box-shadow: 0 0 0.5em 1em $primary-color;
+        background-image: radial-gradient(var(--wd-accent, #f43f5e), var(--wd-primary, #4f46e5));
+        box-shadow: 0 0 0.5em 0.6em rgba(79, 70, 229, 0.35);
         animation: base-effect 4s;
       }
+
       &__level-complete {
         background-color: #ffffff;
-        color: $primary-color;
+        color: var(--wd-primary, #4f46e5);
         animation:
           base-effect 4s 500ms,
           in-from-top 4s,
           rainbow-cycle 0.5s infinite;
       }
-    }
-
-    .safari-veritical-fix {
-      line-height: 3em;
     }
   }
 }
@@ -69,59 +69,66 @@ $accent-color: #ff4081;
 @keyframes base-effect {
   0% {
     opacity: 0;
-    font-size: 0;
+    scale: 0.2;
   }
   50% {
-    opacity: 0.8;
-    font-size: 300%;
+    opacity: 0.92;
+    scale: 1.65;
   }
   100% {
     opacity: 0;
-    font-size: 400%;
+    scale: 2.1;
   }
 }
 
 @keyframes wobble {
   0% {
-    transform: rotate(-45deg);
+    rotate: -18deg;
   }
   50% {
-    transform: rotate(45deg);
+    rotate: 18deg;
   }
 }
 
 @keyframes in-from-top {
   0% {
-    margin-top: -30em;
+    margin-block-start: -16rem;
   }
   100% {
-    margin-top: 0;
+    margin-block-start: 0;
   }
 }
 
 @keyframes rainbow-cycle {
   0% {
-    box-shadow: 0 0 0.5em 1em red;
-    background-color: red;
+    box-shadow: 0 0 0.5em 0.7em #ef4444;
+    background-color: #ef4444;
+    color: #ffffff;
   }
-  20% {
-    box-shadow: 0 0 0.5em 1em orange;
-    background-color: orange;
+  25% {
+    box-shadow: 0 0 0.5em 0.7em #f59e0b;
+    background-color: #f59e0b;
+    color: #ffffff;
   }
-  40% {
-    box-shadow: 0 0 0.5em 1em yellow;
-    background-color: yellow;
+  50% {
+    box-shadow: 0 0 0.5em 0.7em #10b981;
+    background-color: #10b981;
+    color: #ffffff;
   }
-  60% {
-    box-shadow: 0 0 0.5em 1em green;
-    background-color: green;
-  }
-  80% {
-    box-shadow: 0 0 0.5em 1em blue;
-    background-color: blue;
+  75% {
+    box-shadow: 0 0 0.5em 0.7em #4f46e5;
+    background-color: #4f46e5;
+    color: #ffffff;
   }
   100% {
-    box-shadow: 0 0 0.5em 1em indigo;
-    background-color: indigo;
+    box-shadow: 0 0 0.5em 0.7em #f43f5e;
+    background-color: #f43f5e;
+    color: #ffffff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-content .splash-items .splash-item {
+    animation-duration: 0.01ms !important;
   }
 }

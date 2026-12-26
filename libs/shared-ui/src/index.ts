@@ -5,6 +5,7 @@ export * from './lib/config/app-shell.config';
 export * from './lib/services/dialog-notify';
 
 // Shared Shell Components & Dialogs
+export * from './lib/components/app-shell/app-shell';
 export * from './lib/components/install-pwa/install-pwa';
 export * from './lib/components/user-settings/user-settings';
 export * from './lib/components/high-scores/high-scores';

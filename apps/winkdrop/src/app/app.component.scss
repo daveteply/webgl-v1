@@ -1,71 +1,125 @@
-@use '../style-values';
+@use 'style-values' as shared;
 
-#app-container {
-  background-color: white;
-  height: 100%;
+:host {
+  display: block;
+  block-size: 100%;
+  inline-size: 100%;
+}
+
+wg-app-shell {
+  --wg-shell-bg: var(--wd-surface);
+  --wg-shell-desktop-bg-color: var(--wd-desktop-bg-base);
+  --wg-shell-desktop-bg-image: var(--wd-desktop-bg);
+  --wg-shell-stage-bg: var(--wd-surface);
+
+  @media screen and (min-width: shared.$default-app-width) {
+    --wg-shell-stage-shadow: var(--wd-stage-shadow);
+  }
+}
+
+.wd-app {
+  block-size: 100%;
+  inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  background-color: var(--wd-surface);
+  color: var(--wd-ink);
+}
+
+.wd-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-block-size: 3.5rem;
+  padding-block-start: max(0.5rem, env(safe-area-inset-top, 0px));
+  padding-block-end: 0.5rem;
+  padding-inline: max(0.75rem, env(safe-area-inset-left, 0px)) max(0.75rem, env(safe-area-inset-right, 0px));
+  background-color: var(--wd-surface-elevated);
+  border-block-end: 1px solid var(--wd-border);
+  box-sizing: border-box;
+
+  .home-link {
+    background: none;
+    border: none;
+    padding: 0.25rem 0.35rem;
+    margin: 0;
+    border-radius: 0.75rem;
+    color: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    min-inline-size: 0;
+    transition:
+      background-color 150ms ease,
+      transform 150ms ease;
+
+    &:hover {
+      background-color: var(--wd-primary-soft);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--wd-primary);
+      outline-offset: 2px;
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-shrink: 0;
+  }
+
+  .header-actions .new-game-btn.mat-mdc-raised-button {
+    border-radius: 999px;
+    padding-inline: clamp(0.65rem, 2.5vw, 0.95rem);
+    font-size: clamp(0.7rem, 0.65rem + 0.25vw, 0.82rem);
+    font-weight: 700;
+    white-space: nowrap;
+    background-color: var(--wd-primary);
+    color: #ffffff;
+    --mdc-protected-button-label-text-color: #ffffff;
+    --mat-protected-button-label-text-color: #ffffff;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.22);
+
+    &:disabled {
+      background-color: var(--wd-border);
+      color: var(--wd-ink-muted);
+      --mdc-protected-button-label-text-color: var(--wd-ink-muted);
+      --mat-protected-button-label-text-color: var(--wd-ink-muted);
+      box-shadow: none;
+    }
+  }
+
+  .audio-toggle {
+    color: var(--wd-ink);
+    border-radius: 999px;
+
+    &:hover {
+      background-color: var(--wd-primary-soft);
+      color: var(--wd-primary);
+    }
+  }
+}
+
+.wd-main {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  min-inline-size: 0;
   display: grid;
-  grid-template-rows: 4.5em auto 5em;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  position: relative;
+  overflow: clip;
 
-  @media screen and (min-width: style-values.$default-app-width) {
-    margin: auto;
-    max-width: style-values.$default-app-width;
-  }
-
-  header {
-    .home-link {
-      background: none;
-      border: none;
-      color: inherit;
-      display: flex;
-      align-items: baseline;
-      .logo {
-        margin-top: 0.65em;
-        width: 12em;
-        height: 3em;
-        background-image: url('/assets/Griddin-logo-01.webp');
-        background-position: center center;
-        background-repeat: no-repeat;
-        background-size: contain;
-      }
-    }
-    .turbogeekbear-icon {
-      width: 2em;
-      height: 2em;
-      background-image: url('/assets/Turbogeekbear_bear_01s.webp');
-      background-position: center center;
-      background-repeat: no-repeat;
-      background-size: contain;
-      padding-right: 1em;
-      filter: grayscale(1);
-    }
-    .spacer {
-      flex: 1 1 auto;
-    }
-  }
-
-  footer {
-    margin: 0.5em;
-    border-radius: 1em;
-    max-width: 600px;
-    background-color: lightgray;
-    .footer-content {
-      text-align: center;
-      padding: 0.5em;
-    }
-  }
-}
-
-.mat-toolbar {
-  height: 60px;
-}
-
-// safari overrides to show app within safe area
-@supports (padding: max(0px)) {
-  #app-container {
-    box-sizing: border-box;
-    padding-top: max(0.5em, env(safe-area-inset-top));
-    padding-bottom: max(0.5em, env(safe-area-inset-bottom));
-
-    background-image: linear-gradient(0deg, rgb(255, 255, 255) 90%, rgb(103, 58, 183) 10%);
+  router-outlet {
+    display: none;
   }
 }

@@ -1,22 +1,22 @@
-<div class="content">
-  <div>
-    <h2>Welcome to {{ appTitle }}!</h2>
-    <div class="winkdrop-icon"></div>
-    <br />
-    <h3>To play:</h3>
+<div class="intro-layout">
+  <section class="intro-card">
+    <wd-brand-mark variant="hero" />
+    <h2 class="intro-title">Welcome to {{ appTitle }}!</h2>
+    <p class="intro-subtitle">To play:</p>
     <p class="instructions">
       Swap tiles up, down, right or left to match
-      <b> at least {{ matchLength }} tiles</b> on the grid.
+      <b>at least {{ matchLength }} tiles</b> on the grid.
     </p>
-    <p>How high can you score?</p>
-    <p>
-      <button mat-raised-button color="accent" routerLink="game" class="play-cta">Play</button>
-    </p>
-  </div>
-  <div class="audio-mention">
+    <p class="intro-challenge">How high can you score?</p>
+    <div class="intro-actions">
+      <button type="button" mat-raised-button routerLink="game" class="play-cta">Play</button>
+    </div>
+  </section>
+
+  <footer class="audio-mention">
     <p>Game sound effects provided by:</p>
-    <a href="https://mixkit.co" target="_blank">
-      <img src="assets/mixkit-logo.png" class="mixkit-logo" alt="Mixkit Logo" />
+    <a href="https://mixkit.co" target="_blank" rel="noopener noreferrer">
+      <img src="assets/mixkit-logo.png" class="mixkit-logo" alt="Mixkit" />
     </a>
-  </div>
+  </footer>
 </div>

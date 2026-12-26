@@ -1,12 +1,9 @@
-@use '../../../../style-values';
-
 .game-tile {
-  height: style-values.$tile-scale;
-  width: style-values.$tile-scale;
+  inline-size: var(--wd-tile-size, 4rem);
+  block-size: var(--wd-tile-size, 4rem);
   position: relative;
   user-select: none;
   touch-action: none;
-  margin: 0.2em;
 
   &__disabled {
     pointer-events: none;
@@ -14,27 +11,25 @@
 
   .tile-slide {
     z-index: 1;
-    filter: blur(2px);
+    filter: blur(1.5px);
   }
 
   .tile-overlay {
     position: absolute;
-    right: 0;
-    bottom: 0;
-    top: 0;
-    left: 0;
-    height: 100%;
-    width: 100%;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
     box-sizing: border-box;
 
-    background-color: #ddd;
-    border: 1px solid #5373dd;
-    border-radius: 0.1em;
+    background-color: var(--wd-tile-bg, #ffffff);
+    border: 1.5px solid var(--wd-tile-border, #dbeafe);
+    border-radius: calc(var(--wd-tile-size, 4rem) * 0.2);
+    box-shadow: var(--wd-tile-shadow, 0 2px 6px rgba(30, 41, 59, 0.08));
 
     font-family:
-      'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Twemoji Mozilla', 'Segoe UI Symbol', 'Android Emoji',
-      sans-serif;
-    font-size: style-values.$tile-scale * 0.6;
+      'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Twemoji Mozilla', 'Segoe UI Symbol', sans-serif;
+    font-size: calc(var(--wd-tile-size, 4rem) * 0.56);
+    line-height: 1;
 
     display: flex;
     justify-content: center;
@@ -43,133 +38,152 @@
     transition:
       margin-left 500ms,
       margin-top 500ms;
+
     &__disabled {
-      filter: blur(2px) grayscale(50%) brightness(0.7);
+      filter: blur(1.5px) grayscale(45%) brightness(0.88);
     }
+
     &__slide-down {
-      margin-top: style-values.$tile-scale;
+      margin-top: calc(var(--wd-tile-size, 4rem) + var(--wd-tile-gap, 6px));
       @extend .tile-slide;
     }
+
     &__slide-up {
-      margin-top: -(style-values.$tile-scale);
+      margin-top: calc((var(--wd-tile-size, 4rem) + var(--wd-tile-gap, 6px)) * -1);
       @extend .tile-slide;
     }
+
     &__slide-right {
-      margin-left: style-values.$tile-scale;
+      margin-left: calc(var(--wd-tile-size, 4rem) + var(--wd-tile-gap, 6px));
       @extend .tile-slide;
     }
+
     &__slide-left {
-      margin-left: -(style-values.$tile-scale);
+      margin-left: calc((var(--wd-tile-size, 4rem) + var(--wd-tile-gap, 6px)) * -1);
       @extend .tile-slide;
     }
+
     &__reset-slide {
       transition:
         transform 1s,
-        font-size 1s,
         opacity 1s;
       margin-left: 0;
       margin-top: 0;
     }
+
     &__new-tile {
-      animation: new-tile 500ms;
+      animation: new-tile 450ms ease-out;
     }
+
     &__new-tile-delay-1 {
       animation-delay: 50ms;
     }
+
     &__new-tile-delay-2 {
-      animation-delay: 250ms;
+      animation-delay: 200ms;
     }
+
     &__new-tile-delay-3 {
-      animation-delay: 350ms;
+      animation-delay: 300ms;
     }
+
     &__new-tile-delay-4 {
-      animation-delay: 550ms;
+      animation-delay: 450ms;
     }
+
     &__new-tile-delay-5 {
-      animation-delay: 550ms;
+      animation-delay: 450ms;
     }
+
     &__to-remove {
-      border-radius: 3em;
+      border-radius: 50%;
+      border-color: var(--wd-accent, #f43f5e);
       animation: wobble 500ms infinite;
     }
+
     &__remove {
-      animation: remove 1s;
+      animation: remove 1s ease-in;
     }
+
     &__shutter {
       animation: shutter 250ms 2;
     }
+
     &__hint {
-      animation: hint 500ms;
+      border: 3px dashed var(--wd-amber, #f59e0b);
+      animation: hint 550ms ease-out;
     }
   }
 
   @keyframes new-tile {
     0% {
-      font-size: 0;
+      transform: scale(0);
       opacity: 0;
     }
-    50% {
-      font-size: style-values.$tile-scale;
+    55% {
+      transform: scale(1.12);
+      opacity: 1;
     }
     100% {
-      font-size: style-values.$tile-scale * 0.6;
+      transform: scale(1);
       opacity: 1;
     }
   }
 
   @keyframes remove {
     0% {
-      font-size: style-values.$tile-scale * 1.01;
+      transform: scale(1.05);
+      opacity: 1;
     }
-    50% {
-      transform: rotate(-365deg);
-      font-size: style-values.$tile-scale * 0.5;
+    55% {
+      transform: rotate(-360deg) scale(0.4);
+      opacity: 0;
+    }
+    100% {
+      transform: rotate(-360deg) scale(0.2);
       opacity: 0;
     }
   }
 
   @keyframes wobble {
     0% {
-      transform: rotate(45deg);
-      font-size: style-values.$tile-scale * 1.01;
+      transform: rotate(16deg) scale(1.06);
     }
     50% {
-      transform: rotate(-45deg);
-      font-size: style-values.$tile-scale;
-      border-radius: 1em;
+      transform: rotate(-16deg) scale(1.02);
+    }
+    100% {
+      transform: rotate(16deg) scale(1.06);
     }
   }
 
   @keyframes shutter {
     0% {
-      margin-left: 0.5em;
-      transform: skew(5deg, 5deg);
+      transform: translateX(0.35rem) skew(5deg, 5deg);
     }
     50% {
-      margin-left: -0.5em;
-      transform: skew(-5deg, -5deg);
+      transform: translateX(-0.35rem) skew(-5deg, -5deg);
+    }
+    100% {
+      transform: translateX(0);
     }
   }
 
   @keyframes hint {
     0% {
-      border: 0.5em dotted green;
-      font-size: style-values.$tile-scale * 2;
+      transform: scale(1.14);
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.35);
     }
     100% {
-      font-size: style-values.$tile-scale * 0.5;
-      opacity: 0;
+      transform: scale(0.96);
+      opacity: 0.7;
     }
   }
 }
 
-@media screen and (min-width: style-values.$default-app-width) {
-  .game-tile {
-    height: style-values.$tile-scale * 1.2;
-    width: style-values.$tile-scale * 1.2;
-
-    .tile-overlay {
-      font-size: style-values.$tile-scale;
-    }
+@media (prefers-reduced-motion: reduce) {
+  .game-tile .tile-overlay {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

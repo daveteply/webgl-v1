@@ -1,9 +1,8 @@
 <div class="splash-content">
   <div class="splash-items">
-    @for (item of splashItems; track $index) {
+    @for (item of splashItems; track item.id) {
       <div
         class="splash-item"
-        [class.safari-veritical-fix]="isIOS"
         [class.splash-item__time-bonus]="item.splashType === splashType.TimeBonus"
         [class.splash-item__super-time-bonus]="item.splashType === splashType.SuperTimeBonus"
         [class.splash-item__match-length-bonus]="item.splashType === splashType.MatchLengthBonus"

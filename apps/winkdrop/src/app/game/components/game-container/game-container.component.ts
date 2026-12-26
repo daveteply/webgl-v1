@@ -1,8 +1,8 @@
-import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { TextZoom } from '@web-games/ui';
 import { GameBoardSplashComponent } from '../game-board-splash/game-board-splash.component';
 import { GameBoardComponent } from '../game-board/game-board.component';
 
@@ -12,10 +12,10 @@ import { GameBoardComponent } from '../game-board/game-board.component';
   styleUrls: ['./game-container.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    CommonModule,
     MatButtonModule,
     MatIconModule,
     MatProgressBarModule,
+    TextZoom,
     GameBoardComponent,
     GameBoardSplashComponent,
   ],

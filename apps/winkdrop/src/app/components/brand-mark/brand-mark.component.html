@@ -1,0 +1,74 @@
+@if (variant() === 'header') {
+  <span class="brand-header">
+    <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="wd-hdr-bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#4f46e5" />
+          <stop offset="60%" stop-color="#7c3aed" />
+          <stop offset="100%" stop-color="#f43f5e" />
+        </linearGradient>
+      </defs>
+      <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#wd-hdr-bg)" />
+      <rect x="7" y="7" width="50" height="50" rx="13" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2" />
+      <circle cx="22.5" cy="27.5" r="4.2" fill="#ffffff" />
+      <circle cx="23.8" cy="26.2" r="1.4" fill="#4f46e5" />
+      <path d="M36 28.2C37.6 25.2 42.4 25.2 44 28.2" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round" />
+      <path d="M21 38.5C24.5 44.5 39.5 44.5 43 38.5" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round" />
+      <circle cx="45.5" cy="34.5" r="2.6" fill="#fda4af" fill-opacity="0.85" />
+      <path d="M50 10L51.8 14.2L56 16L51.8 17.8L50 22L48.2 17.8L44 16L48.2 14.2L50 10Z" fill="#fde047" />
+    </svg>
+    <span class="brand-wordmark"> <span class="wordmark-wink">Wink</span><span class="wordmark-drop">drop</span> </span>
+  </span>
+} @else {
+  <div class="brand-hero" aria-hidden="true">
+    <svg class="hero-emblem" viewBox="0 0 140 140" fill="none">
+      <defs>
+        <linearGradient id="wd-hero-main" x1="28" y1="22" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#4f46e5" />
+          <stop offset="55%" stop-color="#7c3aed" />
+          <stop offset="100%" stop-color="#f43f5e" />
+        </linearGradient>
+        <linearGradient id="wd-hero-amber" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fef3c7" />
+          <stop offset="100%" stop-color="#fde68a" />
+        </linearGradient>
+        <linearGradient id="wd-hero-sky" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#e0e7ff" />
+          <stop offset="100%" stop-color="#c7d2fe" />
+        </linearGradient>
+        <linearGradient id="wd-hero-rose" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffe4e6" />
+          <stop offset="100%" stop-color="#fecdd3" />
+        </linearGradient>
+      </defs>
+      <!-- Decorative floating background tiles -->
+      <rect x="10" y="22" width="40" height="40" rx="12" transform="rotate(-10 10 22)" fill="url(#wd-hero-amber)" />
+      <rect x="92" y="16" width="38" height="38" rx="12" transform="rotate(12 92 16)" fill="url(#wd-hero-sky)" />
+      <rect x="88" y="84" width="40" height="40" rx="12" transform="rotate(-8 88 84)" fill="url(#wd-hero-rose)" />
+      <!-- Center hero Winkdrop tile -->
+      <rect x="28" y="28" width="84" height="84" rx="24" fill="url(#wd-hero-main)" />
+      <rect
+        x="32.5"
+        y="32.5"
+        width="75"
+        height="75"
+        rx="20"
+        stroke="#ffffff"
+        stroke-opacity="0.28"
+        stroke-width="2.5"
+      />
+      <!-- Open left eye -->
+      <circle cx="55" cy="63" r="6.2" fill="#ffffff" />
+      <circle cx="57" cy="61.2" r="2.2" fill="#4f46e5" />
+      <!-- Winking right eye -->
+      <path d="M76 64C78.8 59.2 86.2 59.2 89 64" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round" />
+      <!-- Smile -->
+      <path d="M53 79.5C58.5 88.5 81.5 88.5 87 79.5" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round" />
+      <!-- Cheek blush -->
+      <circle cx="91" cy="73.5" r="3.8" fill="#fda4af" fill-opacity="0.9" />
+      <!-- Sparkles -->
+      <path d="M108 32L110.8 38.2L117 41L110.8 43.8L108 50L105.2 43.8L99 41L105.2 38.2L108 32Z" fill="#f59e0b" />
+      <path d="M24 92L26 96.5L30.5 98.5L26 100.5L24 105L22 100.5L17.5 98.5L22 96.5L24 92Z" fill="#4f46e5" />
+    </svg>
+  </div>
+}

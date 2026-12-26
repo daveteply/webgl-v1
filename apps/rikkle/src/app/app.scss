@@ -1,23 +1,7 @@
-@use 'style-values' as *;
-
-.app-layout {
-  height: 100%;
-  display: grid;
-  grid-template-columns: 0 1fr 0;
-  overflow: hidden;
-  will-change: transform;
-  transform: translateZ(0);
-
-  background-color: #000000;
-
-  @media screen and (min-width: $default-app-width) {
-    background-image:
-      radial-gradient(ellipse at center, rgba(15, 15, 15, 0.25) 0%, rgba(0, 0, 0, 0.82) 100%),
-      url('/rikkle-backer.webp');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    grid-template-columns: 1fr $default-app-width 1fr;
-  }
+wg-app-shell {
+  --wg-shell-bg: #000000;
+  --wg-shell-desktop-bg-color: #000000;
+  --wg-shell-desktop-bg-image:
+    radial-gradient(ellipse at center, rgba(15, 15, 15, 0.25) 0%, rgba(0, 0, 0, 0.82) 100%), url('/rikkle-backer.webp');
+  --wg-shell-stage-bg: #0f0f0f;
 }

@@ -61,4 +61,19 @@ describe('AudioService', () => {
     // NOTE_MIN=48, NOTE_MAX=71 -> 24th step hits 72 which wraps to 48
     expect(rates[23]).toBeCloseTo(Math.pow(2, (48 - 60) / 12), 5);
   });
+
+  it('should toggle mute state and restore previous volume', () => {
+    audioEngine.setSfxVolume(0.75);
+    expect(service.isMuted).toBe(false);
+
+    const mutedResult = service.toggleMute();
+    expect(mutedResult).toBe(true);
+    expect(service.isMuted).toBe(true);
+    expect(audioEngine.getSfxVolume()).toBe(0);
+
+    const unmutedResult = service.toggleMute();
+    expect(unmutedResult).toBe(false);
+    expect(service.isMuted).toBe(false);
+    expect(audioEngine.getSfxVolume()).toBe(0.75);
+  });
 });

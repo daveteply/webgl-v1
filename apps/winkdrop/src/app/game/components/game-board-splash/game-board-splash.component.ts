@@ -16,6 +16,7 @@ export class GameBoardSplashComponent implements OnInit, OnDestroy {
   private readonly gameSplashService = inject(GameSplashService);
 
   private readonly DECAY_TIME = 4000;
+  private nextId = 0;
 
   public timeBonus?: number;
   public superTimeBonus?: number;
@@ -26,21 +27,14 @@ export class GameBoardSplashComponent implements OnInit, OnDestroy {
 
   public splashType = SplashType;
 
-  public isIOS = false;
-
   ngOnInit(): void {
-    this.isIOS =
-      typeof navigator !== 'undefined' &&
-      (/iPad|iPhone|iPod/.test(navigator.userAgent) ||
-        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
-
     this.gameSplashService.gameSplashState$.pipe(takeUntil(this.subscription)).subscribe((scoreSplash: GameSplash) => {
       // remove expired elements
       this.splashItems = this.splashItems.filter(
         (item) => item.timestamp && Date.now() - item.timestamp < this.DECAY_TIME,
       );
 
-      this.splashItems?.push(Object.assign({ timestamp: Date.now() }, scoreSplash));
+      this.splashItems?.push(Object.assign({ id: ++this.nextId, timestamp: Date.now() }, scoreSplash));
     });
   }
 

@@ -1,0 +1,53 @@
+@use 'style-values' as *;
+
+wg-app-shell {
+  display: block;
+  block-size: 100%;
+  inline-size: 100%;
+
+  .app-layout {
+    block-size: 100%;
+    block-size: 100dvh;
+    inline-size: 100%;
+    display: grid;
+    grid-template-columns: 0 minmax(0, 1fr) 0;
+    overflow: clip;
+    background-color: var(--wg-shell-bg, transparent);
+
+    @media screen and (min-width: $default-app-width) {
+      grid-template-columns: 1fr minmax(0, var(--wg-shell-max-width, #{$default-app-width})) 1fr;
+      background-color: var(--wg-shell-desktop-bg-color, var(--wg-shell-bg, transparent));
+      background-image: var(--wg-shell-desktop-bg-image, none);
+      background-size: var(--wg-shell-desktop-bg-size, cover);
+      background-position: var(--wg-shell-desktop-bg-position, center);
+      background-repeat: var(--wg-shell-desktop-bg-repeat, no-repeat);
+    }
+  }
+
+  .app-shell-stage {
+    grid-column: 2;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    min-block-size: 0;
+    min-inline-size: 0;
+    block-size: 100%;
+    inline-size: 100%;
+    background: var(--wg-shell-stage-bg, transparent);
+    box-shadow: var(--wg-shell-stage-shadow, none);
+    overflow: clip;
+
+    > router-outlet {
+      display: none;
+    }
+
+    > :not(router-outlet) {
+      grid-area: 1 / 1;
+      min-block-size: 0;
+      min-inline-size: 0;
+      block-size: 100%;
+      inline-size: 100%;
+    }
+  }
+}
