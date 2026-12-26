@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="wd-bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4f46e5" />
+      <stop offset="60%" stop-color="#7c3aed" />
+      <stop offset="100%" stop-color="#f43f5e" />
+    </linearGradient>
+    <linearGradient id="wd-spark" x1="46" y1="8" x2="56" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#wd-bg)" />
+  <rect x="7" y="7" width="50" height="50" rx="13" stroke="#ffffff" stroke-opacity="0.24" stroke-width="2" />
+  <!-- Left open eye -->
+  <circle cx="22.5" cy="27.5" r="4.2" fill="#ffffff" />
+  <circle cx="23.8" cy="26.2" r="1.4" fill="#4f46e5" />
+  <!-- Right winking eye -->
+  <path
+    d="M36 28.2C37.6 25.2 42.4 25.2 44 28.2"
+    stroke="#ffffff"
+    stroke-width="3.8"
+    stroke-linecap="round"
+  />
+  <!-- Playful smile -->
+  <path
+    d="M21 38.5C24.5 44.5 39.5 44.5 43 38.5"
+    stroke="#ffffff"
+    stroke-width="3.8"
+    stroke-linecap="round"
+  />
+  <!-- Rosy cheek dot -->
+  <circle cx="45.5" cy="34.5" r="2.6" fill="#fda4af" fill-opacity="0.85" />
+  <!-- Sparkle -->
+  <path
+    d="M50 10L51.8 14.2L56 16L51.8 17.8L50 22L48.2 17.8L44 16L48.2 14.2L50 10Z"
+    fill="url(#wd-spark)"
+  />
+</svg>

@@ -3,10 +3,11 @@ import { DOCUMENT } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 
 import { AppVisibilityService } from '@web-games/shared';
+import { AppShell } from '@web-games/ui';
 
 @Component({
   selector: 'wgl-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, AppShell],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

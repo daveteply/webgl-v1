@@ -1,44 +1,145 @@
-@use '../../../../style-values';
+:host {
+  display: block;
+  block-size: 100%;
+  inline-size: 100%;
+  min-block-size: 0;
+}
 
 #game-container {
-  height: 100%;
+  position: relative;
+  block-size: 100%;
+  inline-size: 100%;
+  min-block-size: 0;
   display: flex;
   flex-direction: column;
+  background-color: var(--wd-surface);
 
   .controls {
-    margin: 0 0.5em 0.5em 0.5em;
+    flex: 0 0 auto;
+    padding: 0.45rem 0.75rem;
     display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
     justify-content: space-between;
+    gap: 0.5rem;
+    background-color: var(--wd-surface-elevated);
+    border-block-end: 1px solid var(--wd-border);
 
     .game-stats {
       display: flex;
       align-items: center;
+      gap: 0.5rem;
+      min-inline-size: 0;
+
       .stat {
-        margin-right: 1em;
-        font-size: larger;
-        .level-value {
-          font-weight: bold;
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.35rem;
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        background-color: var(--wd-surface-subtle);
+        border: 1px solid var(--wd-board-border);
+        white-space: nowrap;
+
+        .stat-label {
+          font-size: 0.7rem;
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+          color: var(--wd-ink-muted);
         }
+
+        .level-value {
+          font-weight: 700;
+          font-size: clamp(0.9rem, 0.85rem + 0.35vw, 1.1rem);
+          color: var(--wd-primary);
+        }
+
         .score-value {
-          font-weight: bold;
-          font-size: x-large;
+          font-weight: 700;
+          font-size: clamp(0.95rem, 0.88rem + 0.45vw, 1.2rem);
+          color: var(--wd-ink);
+        }
+      }
+    }
+
+    .game-actions {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+
+      .hint-btn {
+        color: var(--wd-amber);
+        background-color: #fffbeb;
+        border: 1px solid #fde68a;
+        border-radius: 999px;
+
+        &:disabled {
+          color: var(--wd-border-strong);
+          background-color: var(--wd-surface-subtle);
+          border-color: var(--wd-border);
         }
       }
     }
   }
 
   .game-board-content {
-    flex: auto 1;
-    justify-self: center;
+    flex: 1 1 auto;
+    min-block-size: 0;
+    min-inline-size: 0;
+    padding: clamp(0.35rem, 1.5vmin, 0.85rem);
     position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .game-footer {
+    flex: 0 0 auto;
+    padding-block-start: 0.5rem;
+    padding-block-end: max(0.6rem, env(safe-area-inset-bottom, 0px));
+    padding-inline: max(0.75rem, env(safe-area-inset-left, 0px)) max(0.75rem, env(safe-area-inset-right, 0px));
+    background-color: var(--wd-surface-elevated);
+    border-block-start: 1px solid var(--wd-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+
+    .main-progress {
+      inline-size: 100%;
+
+      .mat-progress-bar,
+      .mat-mdc-progress-bar {
+        block-size: 0.7rem;
+        border-radius: 999px;
+        overflow: clip;
+        --mat-progress-bar-track-height: 0.7rem;
+        --mat-progress-bar-active-indicator-height: 0.7rem;
+        --mdc-linear-progress-track-height: 0.7rem;
+        --mdc-linear-progress-active-indicator-height: 0.7rem;
+        --mdc-linear-progress-active-indicator-color: var(--wd-accent);
+        --mdc-linear-progress-track-color: var(--wd-primary-soft);
+      }
+    }
+
+    .footer-content {
+      margin: 0;
+      text-align: center;
+      font-size: clamp(0.72rem, 0.68rem + 0.2vw, 0.82rem);
+      color: var(--wd-ink-muted);
+      line-height: 1.3;
+
+      b {
+        color: var(--wd-ink);
+      }
+    }
   }
 
   .game-splash-container {
     pointer-events: none;
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
+    z-index: 10;
+    inline-size: 100%;
+    block-size: 100%;
   }
 }

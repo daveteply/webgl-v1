@@ -1,38 +1,118 @@
-.content {
-  font-size: larger;
-  margin: auto;
-  height: 100%;
-  max-width: 30em;
-  text-align: center;
+:host {
+  display: block;
+  block-size: 100%;
+  inline-size: 100%;
+  min-block-size: 0;
+}
+
+.intro-layout {
+  box-sizing: border-box;
+  block-size: 100%;
+  inline-size: 100%;
+  padding-block-start: clamp(1rem, 3dvh, 2rem);
+  padding-block-end: max(1rem, env(safe-area-inset-bottom, 0px));
+  padding-inline: clamp(1rem, 4vw, 2rem);
   display: flex;
   flex-direction: column;
-  justify-content: space-around;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  text-align: center;
+}
 
-  .winkdrop-icon {
-    width: 10em;
-    height: 10em;
-    margin: auto;
-    background-image: url('/assets/Griddin-icon-01.png');
-    background-position: center center;
-    background-repeat: no-repeat;
-    background-size: contain;
+.intro-card {
+  margin-block: auto;
+  inline-size: 100%;
+  max-inline-size: 26rem;
+  padding: clamp(1.25rem, 3.5dvh, 2rem) clamp(1rem, 4vw, 1.75rem);
+  box-sizing: border-box;
+  background-color: var(--wd-surface-elevated);
+  border: 1px solid var(--wd-border);
+  border-radius: 1.5rem;
+  box-shadow: 0 8px 28px rgba(79, 70, 229, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.intro-title {
+  margin: 0.25rem 0 0;
+  font-size: clamp(1.25rem, 1rem + 1.5vw, 1.65rem);
+  line-height: 1.25;
+  color: var(--wd-ink);
+}
+
+.intro-subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--wd-primary);
+}
+
+.instructions {
+  margin: 0;
+  max-inline-size: 22rem;
+  font-size: clamp(0.95rem, 0.88rem + 0.4vw, 1.08rem);
+  line-height: 1.5;
+  color: var(--wd-ink);
+}
+
+.intro-challenge {
+  margin: 0.15rem 0 0.5rem;
+  font-size: 0.95rem;
+  color: var(--wd-ink-muted);
+}
+
+.intro-actions {
+  inline-size: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.intro-actions .play-cta.mat-mdc-raised-button {
+  min-inline-size: 11rem;
+  min-block-size: 3rem;
+  padding-inline: 2rem;
+  border-radius: 999px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, var(--wd-primary) 0%, var(--wd-accent) 100%);
+  color: #ffffff;
+  --mdc-protected-button-label-text-color: #ffffff;
+  --mat-protected-button-label-text-color: #ffffff;
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.28);
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(244, 63, 94, 0.32);
+  }
+}
+
+.audio-mention {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--wd-ink-muted);
+  font-size: 0.8rem;
+
+  p {
+    margin: 0;
   }
 
-  .instructions {
-    max-width: 20em;
-    margin: auto;
-  }
-
-  .play-cta {
-    font-size: larger;
-    font-weight: bold;
-    width: 40%;
-  }
-
-  .audio-mention {
-    margin-top: 3em;
-    .mixkit-logo {
-      height: 6em;
-    }
+  .mixkit-logo {
+    block-size: 2.75rem;
+    inline-size: auto;
+    display: block;
   }
 }

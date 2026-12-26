@@ -1,18 +1,62 @@
-@use './style-values';
 @use './style-fonts';
+
+:root {
+  color-scheme: light;
+
+  /* Winkdrop semantic light palette tokens */
+  --wd-surface: #fffdf9;
+  --wd-surface-elevated: #ffffff;
+  --wd-surface-subtle: #f5f3ff;
+  --wd-border: #e5e7eb;
+  --wd-border-strong: #cbd5e1;
+  --wd-ink: #1e293b;
+  --wd-ink-muted: #64748b;
+
+  --wd-primary: #4f46e5;
+  --wd-primary-soft: #eef2ff;
+  --wd-accent: #f43f5e;
+  --wd-accent-soft: #fff1f2;
+  --wd-amber: #f59e0b;
+
+  --wd-tile-bg: #ffffff;
+  --wd-tile-border: #dbeafe;
+  --wd-tile-shadow: 0 2px 6px rgba(30, 41, 59, 0.08), inset 0 -2px 0 rgba(79, 70, 229, 0.08);
+  --wd-board-bg: #f5f3ff;
+  --wd-board-border: #e0e7ff;
+
+  --wd-desktop-bg-base: #eef2ff;
+  --wd-desktop-bg: linear-gradient(145deg, #eef2ff 0%, #fdf2f8 52%, #fff7ed 100%);
+  --wd-stage-shadow: 0 12px 40px rgba(30, 41, 59, 0.12);
+
+  --wd-target-size: 24px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --wd-target-size: 44px;
+  }
+}
 
 html,
 body {
-  height: 100%;
+  block-size: 100%;
   margin: 0;
+  background-color: var(--wd-surface);
+  color: var(--wd-ink);
+  overflow-wrap: break-word;
+}
 
-  @media screen and (min-width: style-values.$default-app-width) {
-    background: linear-gradient(
-      90deg,
-      rgb(255, 255, 255) 0%,
-      rgb(15, 15, 15) 10%,
-      rgb(15, 15, 15) 90%,
-      rgb(255, 255, 255) 100%
-    );
-  }
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:where(button, [role='button']) {
+  min-block-size: var(--wd-target-size);
+  min-inline-size: var(--wd-target-size);
 }

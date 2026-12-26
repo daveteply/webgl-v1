@@ -10,6 +10,7 @@ import { Subject } from 'rxjs';
 import { TileRemoveService, TileRemoveSteps } from '../../services/tile-remove.service';
 import { AudioService } from '../../../services/audio.service';
 import { AudioType } from '../../../services/audio-data';
+import { GameControlService } from '../../../services/game-control.service';
 import { ScoringService } from '../../services/scoring.service';
 import {
   DEFAULT_GAME_BOARD_COLUMNS_COUNT,
@@ -17,7 +18,6 @@ import {
   MATCH_SET_COUNT_NEXT_LEVEL,
 } from '../../../constants';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { GameSplashService, SplashType } from '../../services/game-splash.service';
 import { GameOverComponent } from '../game-over/game-over.component';
 import { GameBoardTileComponent } from '../game-board-tile/game-board-tile.component';
@@ -28,10 +28,17 @@ import { Router } from '@angular/router';
   templateUrl: './game-board.component.html',
   styleUrls: ['./game-board.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, MatDialogModule, MatProgressBarModule, GameBoardTileComponent],
+  imports: [CommonModule, MatDialogModule, GameBoardTileComponent],
 })
 export class GameBoardComponent implements OnInit, OnDestroy {
-  public boardDisabled = false;
+  private _boardDisabled = false;
+  public get boardDisabled(): boolean {
+    return this._boardDisabled;
+  }
+  public set boardDisabled(value: boolean) {
+    this._boardDisabled = value;
+    this.gameControlService.setBoardDisabled(value);
+  }
   public hintDisabled = false;
   public gameBoard!: GameBoard;
 
@@ -60,10 +67,17 @@ export class GameBoardComponent implements OnInit, OnDestroy {
   private readonly gameInteractionsService = inject(GameInteractionsService);
   private readonly scoringService = inject(ScoringService);
   private readonly audioService = inject(AudioService);
+  private readonly gameControlService = inject(GameControlService);
   private readonly dialog = inject(MatDialog);
   private readonly router = inject(Router);
 
   ngOnInit(): void {
+    this.gameControlService.newGameRequested$.pipe(takeUntil(this.subscription)).subscribe(() => {
+      if (!this.boardDisabled) {
+        this.StartLevel();
+      }
+    });
+
     this.gameLoopService.gameLoopState$
       .pipe(delay(50))
       .pipe(takeUntil(this.subscription))
@@ -213,6 +227,7 @@ export class GameBoardComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.gameControlService.setBoardDisabled(false);
     this.subscription.next(true);
     this.subscription.complete();
   }

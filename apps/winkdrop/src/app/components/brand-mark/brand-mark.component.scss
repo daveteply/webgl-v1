@@ -1,0 +1,47 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand-icon {
+  inline-size: 2rem;
+  block-size: 2rem;
+  display: block;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 6px rgba(79, 70, 229, 0.25));
+}
+
+.brand-wordmark {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+
+.wordmark-wink {
+  color: var(--wd-primary, #4f46e5);
+}
+
+.wordmark-drop {
+  color: var(--wd-accent, #f43f5e);
+}
+
+.brand-hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-emblem {
+  inline-size: clamp(5.5rem, 18vmin, 8rem);
+  block-size: clamp(5.5rem, 18vmin, 8rem);
+  display: block;
+  filter: drop-shadow(0 10px 22px rgba(79, 70, 229, 0.22));
+}

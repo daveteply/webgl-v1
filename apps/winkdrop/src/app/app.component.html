@@ -1,41 +1,38 @@
-<div id="app-container">
-  <header>
-    <mat-toolbar color="primary">
+<wg-app-shell>
+  <div id="app-container" class="wd-app">
+    <header class="wd-header">
       <button type="button" (click)="navHome()" class="home-link" aria-label="Home">
-        <div class="winkdrop-icon"></div>
-        <div class="logo"></div>
+        <wd-brand-mark variant="header" />
       </button>
 
-      <!-- <button *ngIf="isWeb" (click)="ToggleAudio()" mat-icon-button aria-label="Sound On">
-        <mat-icon *ngIf="soundEnabled; else soundDisabled">volume_up</mat-icon>
-        <ng-template #soundDisabled>
-          <mat-icon>volume_off</mat-icon>
-        </ng-template>
-      </button> -->
+      <div class="header-actions">
+        @if (isInGame) {
+          <button
+            type="button"
+            mat-raised-button
+            class="new-game-btn"
+            [disabled]="isNewGameDisabled"
+            (click)="startNewGame()"
+          >
+            New Game
+          </button>
+        }
 
-      <span class="spacer"></span>
-
-      <!--href="https://turbogeekbear.com"-->
-      <a matTooltip="Turbogeekbear website has been disabled" matTooltipPosition="left" target="_blank">
-        <div class="turbogeekbear-icon"></div>
-      </a>
-
-      @if (isWeb) {
-        <a
-          href="https://github.com/daveteply/web-games"
-          matTooltip="Check out the code on GitHub!"
-          matTooltipPosition="left"
-          target="_blank"
+        <button
+          type="button"
+          mat-icon-button
+          class="audio-toggle"
+          (click)="toggleAudio()"
+          [attr.aria-label]="isMuted ? 'Unmute sound' : 'Mute sound'"
+          [attr.aria-pressed]="isMuted"
         >
-          <img src="assets/GitHub-Mark-32px.png" alt="image of GitHub-Mark" />
-        </a>
-      }
-    </mat-toolbar>
-  </header>
-  <main>
-    <router-outlet></router-outlet>
-  </main>
-  <footer>
-    <p class="footer-content">Use the <b>Hint button</b> if you're stuck. Watch out--it'll cost you points!</p>
-  </footer>
-</div>
+          <mat-icon aria-hidden="true">{{ isMuted ? 'volume_off' : 'volume_up' }}</mat-icon>
+        </button>
+      </div>
+    </header>
+
+    <main class="wd-main">
+      <router-outlet />
+    </main>
+  </div>
+</wg-app-shell>

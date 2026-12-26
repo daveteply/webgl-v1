@@ -56,6 +56,24 @@ describe('GameBoardSplashComponent', () => {
     expect(component.splashItems[0].timestamp).toBeDefined();
   });
 
+  it('should create a fresh DOM node for repeated splashes of the same type after decay', () => {
+    splashSubject.next({ splashType: SplashType.TimeBonus, scoreValue: 25 });
+    fixture.detectChanges();
+    const firstEl = (fixture.nativeElement as HTMLElement).querySelector('.splash-item');
+    expect(firstEl).toBeTruthy();
+
+    // Expire the first item
+    component.splashItems[0].timestamp = Date.now() - 5000;
+
+    splashSubject.next({ splashType: SplashType.TimeBonus, scoreValue: 30 });
+    fixture.detectChanges();
+    const secondEl = (fixture.nativeElement as HTMLElement).querySelector('.splash-item');
+
+    expect(secondEl).toBeTruthy();
+    expect(secondEl).not.toBe(firstEl);
+    expect(component.splashItems[0].id).toBeGreaterThan(1);
+  });
+
   it('should unsubscribe on destroy', () => {
     component.ngOnDestroy();
     splashSubject.next({ splashType: SplashType.CascadeBonus, scoreValue: 50 });
